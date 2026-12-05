@@ -56,5 +56,6 @@ payloads/elfldr-ps5-1360.elf
 payloads/kstuff.elf
 payloads/kexp_2026_05_25.bin
 payloads/shadowmountplus.elf
+payloads/web-file-mgr-v1.15.elf
 NETWORK:
 *
