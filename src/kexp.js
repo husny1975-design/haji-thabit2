@@ -158,6 +158,7 @@ export async function loadOptionalPayloads(p, chain, log) {
   const kstuff = await mapElf("kstuff.elf", p, chain);
   const shadowmount = await mapElf("shadowmountplus.elf", p, chain);
   const pldmgr = await mapElf("pldmgr.elf", p, chain);
+  const webFileMgr = await mapElf("web-file-mgr-v1.15.elf", p, chain);
 
   await sendElf("kstuff.elf", kstuff, p, chain);
   log("kstuff.elf sent");
@@ -169,6 +170,10 @@ export async function loadOptionalPayloads(p, chain, log) {
 
   await sendElf("pldmgr.elf", pldmgr, p, chain);
   log("pldmgr.elf sent");
+  await new Promise((resolve) => setTimeout(resolve, 1000));
+
+  await sendElf("web-file-mgr-v1.15.elf", webFileMgr, p, chain);
+  log("web-file-mgr-v1.15.elf sent");
 }
 
 function patchShellcode(blob, symbols) {
