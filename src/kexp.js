@@ -153,27 +153,40 @@ async function sendElf(name, payload, p, chain) {
   }
 }
 
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function loadSinglePayload(filename, delayAfterMs, p, chain, log) {
+  try {
+    log(`mapping ${filename}`);
+    const elf = await mapElf(filename, p, chain);
+
+    if (!elf) {
+      log(`skipping ${filename}: empty or missing ELF data`);
+      return false;
+    }
+
+    await sendElf(filename, elf, p, chain);
+    log(`${filename} sent`);
+
+    if (delayAfterMs > 0) {
+      await delay(delayAfterMs);
+    }
+    return true;
+  } catch (err) {
+    log(`failed loading ${filename}: ${err?.message || err}`);
+    return false;
+  }
+}
+
 export async function loadOptionalPayloads(p, chain, log) {
   log("preparing optional payloads");
-  const kstuff = await mapElf("kstuff.elf", p, chain);
-  const shadowmount = await mapElf("shadowmountplus.elf", p, chain);
-  const pldmgr = await mapElf("pldmgr.elf", p, chain);
-  const webFileMgr = await mapElf("web-file-mgr-v1.15.elf", p, chain);
 
-  await sendElf("kstuff.elf", kstuff, p, chain);
-  log("kstuff.elf sent");
-  await new Promise((resolve) => setTimeout(resolve, 3000));
+  await loadSinglePayload("kstuff.elf", 3000, p, chain, log);
+  await loadSinglePayload("shadowmountplus.elf", 1000, p, chain, log);
+  await loadSinglePayload("pldmgr.elf", 1000, p, chain, log);
+  await loadSinglePayload("web-file-mgr-v1.15.elf", 0, p, chain, log);
 
-  await sendElf("shadowmountplus.elf", shadowmount, p, chain);
-  log("shadowmountplus.elf sent");
-  await new Promise((resolve) => setTimeout(resolve, 1000));
-
-  await sendElf("pldmgr.elf", pldmgr, p, chain);
-  log("pldmgr.elf sent");
-  await new Promise((resolve) => setTimeout(resolve, 1000));
-
-  await sendElf("web-file-mgr-v1.15.elf", webFileMgr, p, chain);
-  log("web-file-mgr-v1.15.elf sent");
+  log("optional payloads routine finished");
 }
 
 function patchShellcode(blob, symbols) {
