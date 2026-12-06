@@ -1,6 +1,6 @@
 CACHE MANIFEST
 
-# Relapse Exploit Offline Loader - Fully Optimized v5.3
+# Relapse Exploit Offline Loader - Fully Optimized v3.1
 # Optimized for PS5 WebKit Cache Limits
 
 CACHE:
@@ -56,6 +56,6 @@ payloads/elfldr-ps5-1360.elf
 payloads/kstuff.elf
 payloads/kexp_2026_05_25.bin
 payloads/shadowmountplus.elf
-
+payloads/web-file-mgr-v1.15.elf
 NETWORK:
 *
